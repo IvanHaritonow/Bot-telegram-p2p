@@ -1,0 +1,48 @@
+import java.util.Scanner;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+public class Main {
+    public static void main(String args[]) {
+        Scanner scanner = new Scanner(System.in);
+
+        LocalDate today = LocalDate.now();
+
+        // Создаем форматтер с нужным шаблоном
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
+        // Форматируем дату
+        String formattedDate = today.format(formatter);
+
+        // Чтение входных данных
+		//System.out.println("Введите кольчество отработанных часов экскаватора.");
+        String tech = scanner.nextLine();
+		//System.out.println("Введите название установленного колодца(или 0)");
+        String jb = scanner.nextLine();
+		//System.out.println("Введите количество установленной трубы d200 и участок монтажа (или 0)");
+        String d200 = scanner.nextLine();
+		//System.out.println("Введите количество установленной трубы d63 и участок монтажа (или 0)");
+        String d63 = scanner.nextLine();
+
+        // Вывод информации
+        System.out.println("*" + formattedDate + " Дворцовый фасад; дренаж.*");
+        System.out.println("*Техника:*");
+        System.out.println("   -Экс. _ООО«Сигма»_ - " + tech + "ч.");
+        System.out.println("*Люди:*");
+        System.out.println("   -ИТР Иван 1ч.");
+        System.out.println("   -Рабочие 3ч.");
+        System.out.println("*Виды работ:*");
+
+        if (!jb.equals("0")) {
+            System.out.println("   -колодец _" + jb + "_");
+        }
+
+        if (!d200.equals("0")) {
+            System.out.println("   -труба d200 - _" + d200 + "_");
+        }
+
+        if (!d63.equals("0")) {
+            System.out.println("   -труба d63 - _" + d63 + "_");
+        }
+    }
+}
